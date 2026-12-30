@@ -41,4 +41,12 @@ func main() {
 
 	<-ctx.Done()
 	logger.Info("shutting down gracefully")
+
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	if err := srv.Shutdown(shutdownCtx); err != nil {
+		logger.Error("shutdown failed", "err", err)
+	}
+	logger.Info("server stopped")
 }
